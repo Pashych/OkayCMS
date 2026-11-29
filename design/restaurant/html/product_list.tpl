@@ -8,7 +8,7 @@
                         <source type="image/webp" data-srcset="{$product->image->filename|resize:600:400:false:null:center:center|webp}">
                     {/if}
                     <source data-srcset="{$product->image->filename|resize:600:400:false:null:center:center}">
-                    <img class="fn_img preview_img lazy" data-src="{$product->image->filename|resize:600:400:false:null:center:center}" src="{$rootUrl}/design/{get_theme}/images/xloading.gif" alt="{$product->name|escape}" title="{$product->name|escape}"/>
+                    <img class="fn_img preview_img lazy" data-src="{$product->image->filename|resize:600:400:false:null:center:center}" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="{$product->name|escape}" title="{$product->name|escape}"/>
                 </picture>
             {else}
                 <span class="fn_img rs_dish__no_image d-flex align-items-center justify-content-center" title="{$product->name|escape}">

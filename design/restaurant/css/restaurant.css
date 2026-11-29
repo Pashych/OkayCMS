@@ -497,18 +497,29 @@ a.rs_cart:hover {
 .rs_dish__inner:hover .rs_dish__image img {
     transform: scale(1.04);
 }
-/* Поки фото не завантажилось (lazyload) — маленький індикатор по центру */
-.rs_dish__image picture {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
+/* Поки фото не завантажилось (lazyload) — анімований «скелетон» замість gif */
 .rs_dish__image img.lazy:not(.loaded):not(.error) {
-    width: 32px;
-    height: 32px;
-    object-fit: contain;
-    opacity: .6;
-    transform: none;
+    opacity: 0;
+}
+.rs_dish__image img.lazy {
+    transition: opacity .3s;
+}
+.rs_dish__image:has(img.lazy:not(.loaded):not(.error))::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, .8) 50%, rgba(255, 255, 255, 0) 65%) var(--rs-accent-soft-2);
+    background-size: 250% 100%;
+    animation: rs_skeleton 1.3s linear infinite;
+}
+@keyframes rs_skeleton {
+    0% { background-position: 110% 0; }
+    100% { background-position: -10% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .rs_dish__image:has(img.lazy:not(.loaded):not(.error))::before {
+        animation: none;
+    }
 }
 .rs_dish__no_image {
     width: 100%;
