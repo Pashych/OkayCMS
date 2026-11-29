@@ -1,0 +1,32 @@
+<?php
+
+$lang['okaycms__choiseqr__menu_title'] = "Оплата ChoiseQR";
+$lang['okaycms__choiseqr__title'] = "Оплата замовлень ChoiseQR через LiqPay";
+$lang['okaycms__choiseqr__new'] = "Нове посилання на оплату";
+$lang['okaycms__choiseqr__number'] = "Номер замовлення ChoiseQR";
+$lang['okaycms__choiseqr__amount'] = "Сума";
+$lang['okaycms__choiseqr__payment_method'] = "Спосіб оплати LiqPay";
+$lang['okaycms__choiseqr__create'] = "Сформувати посилання";
+$lang['okaycms__choiseqr__list'] = "Створені посилання";
+$lang['okaycms__choiseqr__order'] = "Замовлення";
+$lang['okaycms__choiseqr__order_deleted'] = "видалено";
+$lang['okaycms__choiseqr__status'] = "Статус";
+$lang['okaycms__choiseqr__paid'] = "Оплачено";
+$lang['okaycms__choiseqr__not_paid'] = "Не оплачено";
+$lang['okaycms__choiseqr__created'] = "Створено";
+$lang['okaycms__choiseqr__link'] = "Посилання";
+$lang['okaycms__choiseqr__copy'] = "Копіювати";
+$lang['okaycms__choiseqr__copied'] = "Скопійовано";
+$lang['okaycms__choiseqr__open'] = "Відкрити";
+$lang['okaycms__choiseqr__link_for'] = "Посилання на оплату для";
+$lang['okaycms__choiseqr__added'] = "Замовлення створено, посилання сформовано";
+$lang['okaycms__choiseqr__deleted'] = "Запис видалено (замовлення залишилось)";
+$lang['okaycms__choiseqr__empty'] = "Посилань ще немає";
+$lang['okaycms__choiseqr__delete_confirm'] = "Видалити запис? Замовлення в OkayCMS залишиться.";
+$lang['okaycms__choiseqr__error_number'] = "Вкажіть номер замовлення ChoiseQR";
+$lang['okaycms__choiseqr__error_amount'] = "Вкажіть суму більше нуля";
+$lang['okaycms__choiseqr__error_payment_method'] = "Оберіть спосіб оплати LiqPay";
+$lang['okaycms__choiseqr__error_number_exists'] = "Посилання для цього номера ChoiseQR вже існує";
+$lang['okaycms__choiseqr__error_link_failed'] = "Замовлення створено, але посилання не сформовано: перевірте ключі LiqPay у способі оплати";
+$lang['okaycms__choiseqr__no_liqpay'] = "Немає способу оплати з модулем OkayCMS/LiqPay. Створіть його в Налаштування → Способи оплати і вкажіть ключі LiqPay.";
+$lang['okaycms__choiseqr__payment_description'] = "Оплата замовлення ChoiseQR №%s";

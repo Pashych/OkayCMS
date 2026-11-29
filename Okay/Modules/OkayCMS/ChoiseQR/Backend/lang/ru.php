@@ -1,0 +1,32 @@
+<?php
+
+$lang['okaycms__choiseqr__menu_title'] = "Оплата ChoiseQR";
+$lang['okaycms__choiseqr__title'] = "Оплата заказов ChoiseQR через LiqPay";
+$lang['okaycms__choiseqr__new'] = "Новая ссылка на оплату";
+$lang['okaycms__choiseqr__number'] = "Номер заказа ChoiseQR";
+$lang['okaycms__choiseqr__amount'] = "Сумма";
+$lang['okaycms__choiseqr__payment_method'] = "Способ оплаты LiqPay";
+$lang['okaycms__choiseqr__create'] = "Сформировать ссылку";
+$lang['okaycms__choiseqr__list'] = "Созданные ссылки";
+$lang['okaycms__choiseqr__order'] = "Заказ";
+$lang['okaycms__choiseqr__order_deleted'] = "удалён";
+$lang['okaycms__choiseqr__status'] = "Статус";
+$lang['okaycms__choiseqr__paid'] = "Оплачено";
+$lang['okaycms__choiseqr__not_paid'] = "Не оплачено";
+$lang['okaycms__choiseqr__created'] = "Создано";
+$lang['okaycms__choiseqr__link'] = "Ссылка";
+$lang['okaycms__choiseqr__copy'] = "Копировать";
+$lang['okaycms__choiseqr__copied'] = "Скопировано";
+$lang['okaycms__choiseqr__open'] = "Открыть";
+$lang['okaycms__choiseqr__link_for'] = "Ссылка на оплату для";
+$lang['okaycms__choiseqr__added'] = "Заказ создан, ссылка сформирована";
+$lang['okaycms__choiseqr__deleted'] = "Запись удалена (заказ остался)";
+$lang['okaycms__choiseqr__empty'] = "Ссылок пока нет";
+$lang['okaycms__choiseqr__delete_confirm'] = "Удалить запись? Заказ в OkayCMS останется.";
+$lang['okaycms__choiseqr__error_number'] = "Укажите номер заказа ChoiseQR";
+$lang['okaycms__choiseqr__error_amount'] = "Укажите сумму больше нуля";
+$lang['okaycms__choiseqr__error_payment_method'] = "Выберите способ оплаты LiqPay";
+$lang['okaycms__choiseqr__error_number_exists'] = "Ссылка для этого номера ChoiseQR уже существует";
+$lang['okaycms__choiseqr__error_link_failed'] = "Заказ создан, но ссылка не сформирована: проверьте ключи LiqPay в способе оплаты";
+$lang['okaycms__choiseqr__no_liqpay'] = "Нет способа оплаты с модулем OkayCMS/LiqPay. Создайте его в Настройки → Способы оплаты и укажите ключи LiqPay.";
+$lang['okaycms__choiseqr__payment_description'] = "Оплата заказа ChoiseQR №%s";

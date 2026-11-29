@@ -1,0 +1,32 @@
+<?php
+
+$lang['okaycms__choiseqr__menu_title'] = "ChoiseQR payment";
+$lang['okaycms__choiseqr__title'] = "ChoiseQR orders payment via LiqPay";
+$lang['okaycms__choiseqr__new'] = "New payment link";
+$lang['okaycms__choiseqr__number'] = "ChoiseQR order number";
+$lang['okaycms__choiseqr__amount'] = "Amount";
+$lang['okaycms__choiseqr__payment_method'] = "LiqPay payment method";
+$lang['okaycms__choiseqr__create'] = "Generate link";
+$lang['okaycms__choiseqr__list'] = "Generated links";
+$lang['okaycms__choiseqr__order'] = "Order";
+$lang['okaycms__choiseqr__order_deleted'] = "deleted";
+$lang['okaycms__choiseqr__status'] = "Status";
+$lang['okaycms__choiseqr__paid'] = "Paid";
+$lang['okaycms__choiseqr__not_paid'] = "Not paid";
+$lang['okaycms__choiseqr__created'] = "Created";
+$lang['okaycms__choiseqr__link'] = "Link";
+$lang['okaycms__choiseqr__copy'] = "Copy";
+$lang['okaycms__choiseqr__copied'] = "Copied";
+$lang['okaycms__choiseqr__open'] = "Open";
+$lang['okaycms__choiseqr__link_for'] = "Payment link for";
+$lang['okaycms__choiseqr__added'] = "Order created, link generated";
+$lang['okaycms__choiseqr__deleted'] = "Record deleted (order kept)";
+$lang['okaycms__choiseqr__empty'] = "No links yet";
+$lang['okaycms__choiseqr__delete_confirm'] = "Delete record? The OkayCMS order will be kept.";
+$lang['okaycms__choiseqr__error_number'] = "Enter ChoiseQR order number";
+$lang['okaycms__choiseqr__error_amount'] = "Enter an amount greater than zero";
+$lang['okaycms__choiseqr__error_payment_method'] = "Choose a LiqPay payment method";
+$lang['okaycms__choiseqr__error_number_exists'] = "A link for this ChoiseQR number already exists";
+$lang['okaycms__choiseqr__error_link_failed'] = "Order created but link failed: check LiqPay keys in the payment method";
+$lang['okaycms__choiseqr__no_liqpay'] = "No payment method uses the OkayCMS/LiqPay module. Create one in Settings → Payment methods and enter LiqPay keys.";
+$lang['okaycms__choiseqr__payment_description'] = "Payment for ChoiseQR order #%s";
