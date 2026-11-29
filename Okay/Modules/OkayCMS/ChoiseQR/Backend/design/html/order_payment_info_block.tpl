@@ -29,25 +29,31 @@
         {/if}
 
         {if $choiseqr_payment->liqpay_status == 'hold_wait' && !$order->paid}
-            <button type="button" class="btn btn_small btn_blue mt-h fn_choiseqr_complete_hold"
-                    data-url="{url controller='OkayCMS.ChoiseQR.ChoiseQRPaymentsAdmin'}"
-                    data-id="{$choiseqr_payment->id}"
-                    data-confirm="{$btr->okaycms__choiseqr__complete_confirm|escape} {$order->total_price|escape} {$currency->sign|escape}?">
-                {$btr->okaycms__choiseqr__complete_hold|escape}
-            </button>
+            <div class="mt-h">
+                <button type="button" class="btn btn_small btn_blue fn_choiseqr_hold_action"
+                        data-action="complete_hold"
+                        data-confirm="{$btr->okaycms__choiseqr__complete_confirm|escape} {$order->total_price|escape} {$currency->sign|escape}?">
+                    {$btr->okaycms__choiseqr__complete_hold|escape}
+                </button>
+                <button type="button" class="btn btn_small btn-danger fn_choiseqr_hold_action"
+                        data-action="cancel_hold"
+                        data-confirm="{$btr->okaycms__choiseqr__cancel_confirm|escape} {$order->total_price|escape} {$currency->sign|escape}?">
+                    {$btr->okaycms__choiseqr__cancel_hold|escape}
+                </button>
+            </div>
             <script>
-                $(document).on('click', '.fn_choiseqr_complete_hold', function () {
+                $(document).on('click', '.fn_choiseqr_hold_action', function () {
                     var btn = $(this);
                     if (!confirm(btn.data('confirm'))) {
                         return false;
                     }
-                    btn.prop('disabled', true);
+                    $('.fn_choiseqr_hold_action').prop('disabled', true);
                     // Окрема форма, бо блок знаходиться всередині форми замовлення
-                    var form = $('<form method="post"></form>').attr('action', btn.data('url'));
+                    var form = $('<form method="post"></form>').attr('action', '{url controller='OkayCMS.ChoiseQR.ChoiseQRPaymentsAdmin'}');
                     form.append($('<input type="hidden" name="session_id">').val('{$smarty.session.id}'));
-                    form.append('<input type="hidden" name="action" value="complete_hold">');
+                    form.append($('<input type="hidden" name="action">').val(btn.data('action')));
                     form.append('<input type="hidden" name="confirm" value="1">');
-                    form.append($('<input type="hidden" name="id">').val(btn.data('id')));
+                    form.append($('<input type="hidden" name="id">').val('{$choiseqr_payment->id}'));
                     form.appendTo('body').submit();
                 });
             </script>

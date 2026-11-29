@@ -113,6 +113,7 @@ class LiqPayLinkGenerator
             'amount'      => $price,
             'currency'    => $currencyCode,
             'description' => $description,
+            'info'        => $description,
             // Формат "{id замовлення}-{випадкове число}"
             'order_id'    => $order->id . '-' . random_int(100000, 999999),
             'result_url'  => $resultUrl ?: Router::generateUrl('order', ['url' => $order->url], true),

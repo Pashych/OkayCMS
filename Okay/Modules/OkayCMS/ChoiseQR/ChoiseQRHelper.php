@@ -19,6 +19,18 @@ class ChoiseQRHelper
     /** Системний ідентифікатор стандартного статусу "Видалений" в OkayCMS */
     const DELETED_ORDER_STATUS_1C = 'to_delete';
 
+    /** Призначення платежу (LiqPay description та info), позиція і примітка замовлення */
+    const DESCRIPTION_TEMPLATE = 'Оплата за замовлення ChoiseQR №%s';
+
+    /**
+     * Дія LiqPay API для зняття холду (розблокування коштів без списання).
+     * Звірте з документацією LiqPay; за потреби змініть тут.
+     */
+    const LIQPAY_UNHOLD_ACTION = 'refund';
+
+    /** Статуси LiqPay, які означають, що холд знято */
+    const LIQPAY_UNHOLD_STATUSES = ['reversed', 'unhold'];
+
     /** Налаштування модуля: режим оплати pay|hold */
     const SETTING_PAYMENT_MODE = 'okaycms__choiseqr__payment_mode';
 
@@ -38,6 +50,11 @@ class ChoiseQRHelper
     /**
      * Режим оплати з налаштувань модуля. За замовчуванням - холд.
      */
+    public function getDescription($choiseQRNumber)
+    {
+        return sprintf(self::DESCRIPTION_TEMPLATE, $choiseQRNumber);
+    }
+
     public function getPaymentMode()
     {
         $mode = $this->settings->get(self::SETTING_PAYMENT_MODE);
@@ -188,6 +205,70 @@ class ChoiseQRHelper
         return (string)$error;
     }
 
+    /**
+     * Зняття холду: кошти розблоковуються на картці клієнта, нічого не списується.
+     * Повертає null при успіху або код/текст помилки.
+     */
+    public function cancelHold($payment, $manager)
+    {
+        /** @var ChoiseQRPaymentsEntity $paymentsEntity */
+        $paymentsEntity = $this->entityFactory->get(ChoiseQRPaymentsEntity::class);
+        /** @var OrdersEntity $ordersEntity */
+        $ordersEntity = $this->entityFactory->get(OrdersEntity::class);
+
+        if (empty($payment)) {
+            return 'not_found';
+        }
+        $order = $ordersEntity->get((int)$payment->order_id);
+        if (empty($order)) {
+            return 'not_found';
+        }
+        if ($order->paid) {
+            return 'already_paid';
+        }
+        if (!$this->isHeld($payment) || empty($payment->liqpay_order_id)) {
+            return 'not_held';
+        }
+
+        try {
+            $response = $this->linkGenerator->apiRequest($order->payment_method_id, [
+                'action'   => self::LIQPAY_UNHOLD_ACTION,
+                'order_id' => $payment->liqpay_order_id,
+            ]);
+        } catch (\Exception $e) {
+            $paymentsEntity->update((int)$payment->id, ['liqpay_error' => mb_substr($e->getMessage(), 0, 255)]);
+            return $e->getMessage();
+        }
+
+        $status = (string)($response->status ?? '');
+        if (in_array($status, self::LIQPAY_UNHOLD_STATUSES, true)) {
+            $this->markUnheld($payment, $status, $manager->id ?? null);
+            return null;
+        }
+
+        $error = $response->err_description ?? ($response->err_code ?? ($status !== '' ? $status : 'unknown error'));
+        $paymentsEntity->update((int)$payment->id, ['liqpay_error' => mb_substr((string)$error, 0, 255)]);
+        return (string)$error;
+    }
+
+    /**
+     * Холд знято (за запитом з адмінки або callback від LiqPay)
+     */
+    public function markUnheld($payment, $status, $managerId = null)
+    {
+        /** @var ChoiseQRPaymentsEntity $paymentsEntity */
+        $paymentsEntity = $this->entityFactory->get(ChoiseQRPaymentsEntity::class);
+
+        if (!$this->isHeld($payment)) {
+            return;
+        }
+        $paymentsEntity->update((int)$payment->id, [
+            'liqpay_status' => mb_substr((string)$status, 0, 32),
+            'liqpay_error'  => null,
+        ]);
+        $this->addHistory($payment->order_id, $managerId, 'ChoiseQR №' . $payment->choiseqr_number . ': холд знято, кошти розблоковано на картці клієнта');
+    }
+
     private function addHistory($orderId, $managerId, $text)
     {
         /** @var OrderHistoryEntity $orderHistoryEntity */
@@ -207,8 +288,10 @@ class ChoiseQRHelper
     /**
      * Створює замовлення OkayCMS і запис ChoiseQR. Повертає id запису.
      */
-    public function create($choiseQRNumber, $amount, $paymentMethodId, $description, $langId)
+    public function create($choiseQRNumber, $amount, $paymentMethodId, $langId)
     {
+        $description = $this->getDescription($choiseQRNumber);
+
         /** @var OrdersEntity $ordersEntity */
         $ordersEntity = $this->entityFactory->get(OrdersEntity::class);
         /** @var PurchasesEntity $purchasesEntity */

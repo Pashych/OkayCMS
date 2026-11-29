@@ -72,6 +72,15 @@ class CallbackController extends AbstractController
             case ChoiseQRPaymentsEntity::LIQPAY_SUCCESS:
                 $choiseQRHelper->markPaid($payment, $liqPayOrderId, $paymentId);
                 break;
+            case 'reversed':
+            case 'unhold':
+                // Холд знято (зокрема через кабінет LiqPay)
+                if ($choiseQRHelper->isHeld($payment)) {
+                    $choiseQRHelper->markUnheld($payment, $status);
+                    break;
+                }
+                $choiseQRHelper->markLiqPayStatus($payment, $status, $paymentData->err_description ?? null);
+                break;
             default:
                 // Проміжні статуси (processing, wait_secure...) і помилки лише фіксуємо.
                 // Не перезаписуємо вже отриманий холд чи успішну оплату.

@@ -61,7 +61,7 @@ class PayController extends AbstractController
                     : LiqPayLinkGenerator::ACTION_HOLD;
                 $url = $linkGenerator->generate(
                     $order,
-                    $order->note,
+                    $choiseQRHelper->getDescription($payment->choiseqr_number),
                     $resultUrl,
                     self::LIQPAY_LINK_LIFETIME,
                     $action,

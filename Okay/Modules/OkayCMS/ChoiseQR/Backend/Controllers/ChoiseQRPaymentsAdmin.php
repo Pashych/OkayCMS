@@ -35,17 +35,22 @@ class ChoiseQRPaymentsAdmin extends IndexAdmin
         $paymentMethods = $linkGenerator->getLiqPayPaymentMethods();
 
         if ($this->request->method('post')) {
-            if ($this->request->post('action') === 'complete_hold') {
-                // Підтвердження списання заблокованих коштів зі сторінки замовлення
+            $holdAction = $this->request->post('action');
+            if ($holdAction === 'complete_hold' || $holdAction === 'cancel_hold') {
+                // Підтвердження списання або зняття холду зі сторінки замовлення
                 $payment = $paymentsEntity->get($this->request->post('id', 'integer'));
                 if (!$this->request->post('confirm', 'boolean')) {
                     $error = 'not_confirmed';
-                } else {
+                } elseif ($holdAction === 'complete_hold') {
                     $error = $choiseQRHelper->completeHold($payment, $this->manager);
+                } else {
+                    $error = $choiseQRHelper->cancelHold($payment, $this->manager);
                 }
 
                 if ($error === null) {
-                    $choiseQRHelper->setFlash('success', $backendTranslations->getTranslation('okaycms__choiseqr__hold_completed'));
+                    $choiseQRHelper->setFlash('success', $backendTranslations->getTranslation(
+                        $holdAction === 'complete_hold' ? 'okaycms__choiseqr__hold_completed' : 'okaycms__choiseqr__hold_cancelled'
+                    ));
                 } else {
                     $known = $backendTranslations->getTranslation('okaycms__choiseqr__error_' . $error);
                     $text = ($known && $known !== 'okaycms__choiseqr__error_' . $error)
@@ -91,15 +96,11 @@ class ChoiseQRPaymentsAdmin extends IndexAdmin
             }
 
             if ($error === null) {
-                $description = sprintf(
-                    $backendTranslations->getTranslation('okaycms__choiseqr__payment_description'),
-                    $choiseQRNumber
-                );
+                $description = $choiseQRHelper->getDescription($choiseQRNumber);
                 $id = $choiseQRHelper->create(
                     $choiseQRNumber,
                     $amount,
                     $paymentMethodId,
-                    $description,
                     $this->languages->getMainLanguage()->id ?? 0
                 );
 
