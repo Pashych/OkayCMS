@@ -44,13 +44,21 @@ body.rs_theme {
     color: var(--rs-text);
     text-decoration: none;
 }
-.rs_logo img,
-.rs_logo svg {
+.rs_logo img {
     display: block;
     max-height: 64px;
     max-width: 240px;
     width: auto;
     height: auto;
+}
+/* Вбудований SVG (read_svg) часто не має width/height — задаємо висоту явно,
+   ширина розраховується з viewBox */
+.rs_logo svg {
+    display: block;
+    flex-shrink: 0;
+    height: 64px;
+    width: auto;
+    max-width: 240px;
 }
 .rs_logo__text {
     font-size: 26px;
@@ -595,9 +603,12 @@ a.rs_cart:hover {
     .rs_header {
         padding: 12px 0 10px;
     }
-    .rs_logo img,
-    .rs_logo svg {
+    .rs_logo img {
         max-height: 44px;
+        max-width: 160px;
+    }
+    .rs_logo svg {
+        height: 44px;
         max-width: 160px;
     }
     .rs_header__right {
