@@ -51,6 +51,10 @@
             {/foreach}
         </div>
 
+        <div class="rs_menu__more{if $menu_products|count <= $rs_per_page} hidden{/if} fn_rs_menu_more_wrap">
+            <button type="button" class="rs_button rs_button--outline fn_rs_menu_more" data-language="rs_show_more">{$lang->rs_show_more}</button>
+        </div>
+
         <ul class="pagination rs_pagination fn_rs_menu_pagination{if $menu_products|count <= $rs_per_page} hidden{/if}"></ul>
 
         <div class="rs_menu__empty fn_rs_menu_empty hidden" data-language="rs_search_empty">{$lang->rs_search_empty}</div>
@@ -79,10 +83,13 @@
             items = Array.prototype.slice.call(grid.querySelectorAll('.fn_rs_menu_item')),
             empty = document.querySelector('.fn_rs_menu_empty'),
             pager = document.querySelector('.fn_rs_menu_pagination'),
+            moreWrap = document.querySelector('.fn_rs_menu_more_wrap'),
+            moreBtn = document.querySelector('.fn_rs_menu_more'),
             perPage = parseInt(grid.getAttribute('data-per-page'), 10) || 9,
             section = grid.closest('.rs_menu'),
             matched = items,
-            currentPage = 1;
+            startPage = 1,   // перша показана сторінка
+            currentPage = 1; // остання показана сторінка («Показати ще» збільшує її)
 
         function pageItem(label, page, isActive) {
             var li = document.createElement('li'),
@@ -104,8 +111,8 @@
             if (totalPages <= 1) {
                 return;
             }
-            if (currentPage > 1) {
-                pager.appendChild(pageItem('\u00ab', currentPage - 1, false));
+            if (startPage > 1) {
+                pager.appendChild(pageItem('\u00ab', startPage - 1, false));
             }
             var from = Math.max(1, currentPage - 2),
                 to = Math.min(totalPages, currentPage + 2);
@@ -116,7 +123,7 @@
                 }
             }
             for (var p = from; p <= to; p++) {
-                pager.appendChild(pageItem(String(p), p, p === currentPage));
+                pager.appendChild(pageItem(String(p), p, p >= startPage && p <= currentPage));
             }
             if (to < totalPages) {
                 if (to < totalPages - 1) {
@@ -132,8 +139,9 @@
         function render() {
             var totalPages = Math.max(1, Math.ceil(matched.length / perPage));
             currentPage = Math.min(Math.max(1, currentPage), totalPages);
-            var start = (currentPage - 1) * perPage,
-                end = start + perPage;
+            startPage = Math.min(startPage, currentPage);
+            var start = (startPage - 1) * perPage,
+                end = currentPage * perPage;
             items.forEach(function (item) {
                 item.classList.add('hidden');
             });
@@ -142,6 +150,7 @@
             });
             empty.classList.toggle('hidden', matched.length > 0);
             renderPager(totalPages);
+            moreWrap.classList.toggle('hidden', currentPage >= totalPages);
             if (typeof LazyLoad === 'function') {
                 new LazyLoad({ elements_selector: '.fn_rs_menu_item:not(.hidden) .lazy:not(.loaded)' });
             }
@@ -153,9 +162,14 @@
                 return;
             }
             e.preventDefault();
-            currentPage = parseInt(link.getAttribute('data-page'), 10);
+            currentPage = startPage = parseInt(link.getAttribute('data-page'), 10);
             render();
             section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        moreBtn.addEventListener('click', function () {
+            currentPage++;
+            render();
         });
 
         if (input) {
@@ -164,7 +178,7 @@
                 matched = items.filter(function (item) {
                     return !query || item.getAttribute('data-search').indexOf(query) !== -1;
                 });
-                currentPage = 1;
+                currentPage = startPage = 1;
                 render();
             });
         }

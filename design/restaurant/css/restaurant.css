@@ -411,6 +411,30 @@ a.rs_cart:hover {
     font-size: 26px;
 }
 
+.rs_button--outline {
+    border: 2px solid var(--rs-accent);
+    background: transparent;
+    color: var(--rs-accent);
+    box-shadow: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+.rs_button--outline:hover {
+    background: var(--rs-accent);
+    color: #fff;
+}
+.rs_menu__more {
+    margin-top: 24px;
+    text-align: center;
+}
+.rs_menu__more .rs_button {
+    min-width: 220px;
+    justify-content: center;
+}
+.rs_menu__more + .pagination {
+    margin-top: 14px;
+}
+
 /* ---------- Pagination ---------- */
 .rs_theme .pagination {
     margin: 24px auto 8px;
