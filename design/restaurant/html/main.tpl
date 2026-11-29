@@ -123,7 +123,7 @@
                 }
             }
             for (var p = from; p <= to; p++) {
-                pager.appendChild(pageItem(String(p), p, p >= startPage && p <= currentPage));
+                pager.appendChild(pageItem(String(p), p, p === currentPage));
             }
             if (to < totalPages) {
                 if (to < totalPages - 1) {
