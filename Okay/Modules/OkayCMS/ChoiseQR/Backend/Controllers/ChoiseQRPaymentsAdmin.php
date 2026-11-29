@@ -15,7 +15,8 @@ use Okay\Modules\OkayCMS\ChoiseQR\Entities\ChoiseQRPaymentsEntity;
 use Okay\Modules\OkayCMS\ChoiseQR\LiqPayLinkGenerator;
 
 /**
- * Вкладка "Активні": створення посилань і видалення (зміна статусу)
+ * Сторінка "Оплата замовлень ChoiseQR": створення посилань, вкладки
+ * "Активні" та "Видалені" (параметр tab=deleted), видалення, дії з холдом.
  */
 class ChoiseQRPaymentsAdmin extends IndexAdmin
 {
@@ -134,11 +135,17 @@ class ChoiseQRPaymentsAdmin extends IndexAdmin
             }
         }
 
+        $tab = $this->request->get('tab') === 'deleted' ? 'deleted' : 'active';
+        $status = $tab === 'deleted' ? ChoiseQRPaymentsEntity::STATUS_DELETED : ChoiseQRPaymentsEntity::STATUS_ACTIVE;
+
         $keyword = trim((string)$this->request->get('keyword'));
         $page = max(1, $this->request->get('page', 'integer'));
         $limit = 20;
-        list($payments, $count) = $choiseQRHelper->getList(ChoiseQRPaymentsEntity::STATUS_ACTIVE, $page, $limit, $keyword);
+        list($payments, $count) = $choiseQRHelper->getList($status, $page, $limit, $keyword);
 
+        $this->design->assign('tab', $tab);
+        $this->design->assign('active_count', $paymentsEntity->count(['status' => ChoiseQRPaymentsEntity::STATUS_ACTIVE]));
+        $this->design->assign('deleted_count', $paymentsEntity->count(['status' => ChoiseQRPaymentsEntity::STATUS_DELETED]));
         $this->design->assign('keyword', $keyword);
         $this->design->assign('main_currency', $currenciesEntity->getMainCurrency());
         $this->design->assign('payment_methods', $paymentMethods);

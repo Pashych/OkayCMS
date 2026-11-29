@@ -1,9 +1,15 @@
 {$meta_title = $btr->okaycms__choiseqr__menu_settings scope=global}
 
-<div class="row">
-    <div class="col-lg-12 col-md-12">
-        <div class="wrap_heading">
+<div class="main_header">
+    <div class="main_header__item">
+        <div class="main_header__inner">
             <div class="box_heading heading_page">{$btr->okaycms__choiseqr__title|escape}: {$btr->okaycms__choiseqr__menu_settings|escape}</div>
+            <div class="box_btn_heading">
+                <a class="btn btn_small btn-info" href="{url controller='OkayCMS.ChoiseQR.ChoiseQRPaymentsAdmin'}">
+                    {include file='svg_icon.tpl' svgId='return' width=16 height=16}
+                    <span>{$btr->okaycms__choiseqr__back_to_list|escape}</span>
+                </a>
+            </div>
         </div>
     </div>
 </div>

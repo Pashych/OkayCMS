@@ -16,7 +16,8 @@ class Init extends AbstractInit
 
     public function install()
     {
-        $this->setBackendMainController('ChoiseQRPaymentsAdmin');
+        // Сторінка модуля в списку модулів - його налаштування
+        $this->setBackendMainController('ChoiseQRSettingsAdmin');
 
         $this->migrateEntityTable(ChoiseQRPaymentsEntity::class, [
             (new EntityField('id'))->setIndexPrimaryKey()->setTypeInt(11, false)->setAutoIncrement(),
@@ -46,9 +47,6 @@ class Init extends AbstractInit
         $this->registerBackendController('ChoiseQRPaymentsAdmin');
         $this->addBackendControllerPermission('ChoiseQRPaymentsAdmin', self::PERMISSION);
 
-        $this->registerBackendController('ChoiseQRDeletedAdmin');
-        $this->addBackendControllerPermission('ChoiseQRDeletedAdmin', self::PERMISSION);
-
         $this->registerBackendController('ChoiseQRSettingsAdmin');
         $this->addBackendControllerPermission('ChoiseQRSettingsAdmin', self::PERMISSION);
 
@@ -65,11 +63,17 @@ class Init extends AbstractInit
             }
         );
 
-        // Окремий розділ меню "Оплата ChoiseQR" з вкладками "Активні" та "Видалені"
-        $this->extendBackendMenu('okaycms__choiseqr__menu_title', [
-            'okaycms__choiseqr__menu_active'  => ['ChoiseQRPaymentsAdmin'],
-            'okaycms__choiseqr__menu_deleted' => ['ChoiseQRDeletedAdmin'],
-            'okaycms__choiseqr__menu_settings' => ['ChoiseQRSettingsAdmin'],
-        ], '<svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm8-2h2v2h-2v-2zm4 0h4v2h-4v-2zm-4 4h4v4h-4v-4zm6 0h2v4h-4v-2h2v-2z"/></svg>');
+        // Пункт меню в розділі "Замовлення"
+        $this->extendBackendMenu('left_orders', [
+            'okaycms__choiseqr__menu_title' => ['ChoiseQRPaymentsAdmin'],
+        ]);
+    }
+
+    /**
+     * Для вже встановленого модуля: сторінка модуля веде на налаштування
+     */
+    public function update_1_0_1()
+    {
+        $this->setBackendMainController('ChoiseQRSettingsAdmin');
     }
 }

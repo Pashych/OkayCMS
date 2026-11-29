@@ -1,7 +1,7 @@
 <?php
 
-$lang['okaycms__choiseqr__menu_title'] = "ChoiseQR payment";
-$lang['okaycms__choiseqr__title'] = "ChoiseQR orders payment via LiqPay";
+$lang['okaycms__choiseqr__menu_title'] = "ChoiseQR order payments";
+$lang['okaycms__choiseqr__title'] = "ChoiseQR order payments";
 $lang['okaycms__choiseqr__new'] = "New payment link";
 $lang['okaycms__choiseqr__number'] = "ChoiseQR order number";
 $lang['okaycms__choiseqr__amount'] = "Amount";
@@ -67,3 +67,4 @@ $lang['okaycms__choiseqr__cancel_confirm'] = "Release the held funds on the cust
 $lang['okaycms__choiseqr__hold_cancelled'] = "Hold released, funds unblocked on the customer card. The link was deleted and the order moved to the Deleted status.";
 $lang['okaycms__choiseqr__error_unheld_not_deleted'] = "Hold released, but the link was not deleted: order status \"Deleted\" (to_delete) not found. Delete the link manually after configuring the status.";
 $lang['okaycms__choiseqr__cancel_confirm_note'] = "The link will be deleted and the order will get the Deleted status. This cannot be undone.";
+$lang['okaycms__choiseqr__back_to_list'] = "Back to ChoiseQR orders";

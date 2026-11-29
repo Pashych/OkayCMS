@@ -1,0 +1,17 @@
+/* Колонки списку оплат ChoiseQR (за зразком списку замовлень) */
+.choiseqr_list .okay_list_choiseqr_number { width: 165px; text-align: left; }
+.choiseqr_list .okay_list_choiseqr_order { width: calc(100% - 735px); text-align: left; }
+.choiseqr_list .okay_list_choiseqr_status { width: 170px; }
+.choiseqr_list .okay_list_choiseqr_link { width: 200px; }
+.choiseqr_list .okay_list_choiseqr_link .btn { margin: 2px; }
+.choiseqr_list .okay_list_choiseqr_number a { display: block; }
+.choiseqr_list .choiseqr_status { font-weight: 600; font-size: 14px; }
+.choiseqr_tabs .tab_navigation_link .choiseqr_tab_count { margin-left: 5px; opacity: .7; }
+.choiseqr_tabs .choiseqr_search { padding: 15px 0 5px; }
+
+@media (max-width: 991px) {
+    .choiseqr_list .okay_list_choiseqr_status,
+    .choiseqr_list .okay_list_choiseqr_link { display: none; }
+    .choiseqr_list .okay_list_choiseqr_order { width: calc(100% - 365px); }
+    .choiseqr_list .choiseqr_mobile_info { display: block !important; }
+}

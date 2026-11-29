@@ -1,7 +1,7 @@
 <?php
 
-$lang['okaycms__choiseqr__menu_title'] = "Оплата ChoiseQR";
-$lang['okaycms__choiseqr__title'] = "Оплата заказов ChoiseQR через LiqPay";
+$lang['okaycms__choiseqr__menu_title'] = "Оплата заказов ChoiseQR";
+$lang['okaycms__choiseqr__title'] = "Оплата заказов ChoiseQR";
 $lang['okaycms__choiseqr__new'] = "Новая ссылка на оплату";
 $lang['okaycms__choiseqr__number'] = "Номер заказа ChoiseQR";
 $lang['okaycms__choiseqr__amount'] = "Сумма";
@@ -67,3 +67,4 @@ $lang['okaycms__choiseqr__cancel_confirm'] = "Снять блокировку с
 $lang['okaycms__choiseqr__hold_cancelled'] = "Холд снят, средства разблокированы на карте клиента. Ссылка удалена, заказ переведён в статус «Удалён».";
 $lang['okaycms__choiseqr__error_unheld_not_deleted'] = "Холд снят, но ссылка не удалена: не найден статус заказа «Удалён» (to_delete). Удалите ссылку вручную после настройки статуса.";
 $lang['okaycms__choiseqr__cancel_confirm_note'] = "Ссылка будет удалена, заказ получит статус «Удалён». Восстановить будет невозможно.";
+$lang['okaycms__choiseqr__back_to_list'] = "К заказам ChoiseQR";
