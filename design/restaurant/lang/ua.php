@@ -354,3 +354,4 @@ $lang['rs_banner_book_table'] = 'Забронювати столик';
 $lang['rs_weight_g'] = 'г';
 $lang['rs_weight_kg'] = 'кг';
 $lang['rs_show_more'] = 'Показати ще';
+$lang['rs_working_hours'] = 'Режим роботи';

@@ -354,3 +354,4 @@ $lang['rs_banner_book_table'] = 'Book a table';
 $lang['rs_weight_g'] = 'g';
 $lang['rs_weight_kg'] = 'kg';
 $lang['rs_show_more'] = 'Show more';
+$lang['rs_working_hours'] = 'Opening hours';

@@ -132,14 +132,6 @@
                                 </a>
                             </div>
                         {/if}
-                        {if $settings->site_working_hours}
-                            <div class="footer__contact_item">
-                                <div class="d-flex align-items-start open_hours">
-                                    {include file="svg.tpl" svgId="time_icon"}
-                                    {$settings->site_working_hours}
-                                </div>
-                            </div>
-                        {/if}
                         <div class="footer__contact_item">
                             <a class="fn_callback callback d-inline-flex align-items-center" href="#fn_callback" data-language="index_back_call">
                                 {include file="svg.tpl" svgId="support_icon"}
@@ -158,27 +150,23 @@
                         {$menu_footer}
                     </div>
                 </div>
-                {* Categories menu *}
+                {* Working hours *}
+                {if $settings->site_working_hours}
                 <div class="f_col-lg">
-                    <div class="footer__title footer__title d-flex align-items-center justify-content-between">
-                        <span data-language="index_categories">{$lang->index_categories}</span>
+                    <div class="footer__title d-flex align-items-center justify-content-between">
+                        <span data-language="rs_working_hours">{$lang->rs_working_hours}</span>
                         <span class="fn_switch_parent footer__title_arrow hidden-lg-up">{include file="svg.tpl" svgId="arrow_right"}</span>
                     </div>
-                    <div class="fn_view_content footer__content footer__menu footer__hidden">
-                        {$c_count = 0}
-                        {foreach $categories as $c}
-                            {if $c->visible && ($c->has_products || $settings->show_empty_categories)}
-                                {$c_count = $c_count+1}
-                                <div class="footer__menu_item {if $c_count > 5}closed{else}opened{/if}">
-                                    <a class="footer__menu_link" href="{url_generator route='category' url=$c->url}">{$c->name|escape}</a>
-                                </div>
-                            {/if}
-                        {/foreach}
-                        {if $c_count > 5}
-                            <a class="fn_view_all footer__view_all" href="">{$lang->filter_view_show|escape}</a>
-                        {/if}
+                    <div class="footer__content footer__hidden">
+                        <div class="footer__contact_item">
+                            <div class="d-flex align-items-start open_hours">
+                                {include file="svg.tpl" svgId="time_icon"}
+                                <div>{$settings->site_working_hours}</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
+                {/if}
                 {* Subscribing *}
                 <div class="f_col-lg">
                     <div class="footer__title footer__title d-flex align-items-center justify-content-between">
