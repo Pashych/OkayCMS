@@ -37,7 +37,7 @@
                 </button>
                 <button type="button" class="btn btn_small btn-danger fn_choiseqr_hold_action"
                         data-action="cancel_hold"
-                        data-confirm="{$btr->okaycms__choiseqr__cancel_confirm|escape} {$order->total_price|escape} {$currency->sign|escape}?">
+                        data-confirm="{$btr->okaycms__choiseqr__cancel_confirm|escape} {$order->total_price|escape} {$currency->sign|escape}? {$btr->okaycms__choiseqr__cancel_confirm_note|escape}">
                     {$btr->okaycms__choiseqr__cancel_hold|escape}
                 </button>
             </div>

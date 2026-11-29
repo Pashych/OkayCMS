@@ -64,4 +64,6 @@ $lang['okaycms__choiseqr__error_already_paid'] = "Замовлення вже о
 $lang['okaycms__choiseqr__error_not_held'] = "Кошти за цим замовленням не заблоковані";
 $lang['okaycms__choiseqr__cancel_hold'] = "Зняти холд";
 $lang['okaycms__choiseqr__cancel_confirm'] = "Зняти блокування коштів на картці клієнта без списання на суму";
-$lang['okaycms__choiseqr__hold_cancelled'] = "Холд знято, кошти розблоковано на картці клієнта";
+$lang['okaycms__choiseqr__hold_cancelled'] = "Холд знято, кошти розблоковано на картці клієнта. Посилання видалено, замовлення переведено в статус «Видалений».";
+$lang['okaycms__choiseqr__error_unheld_not_deleted'] = "Холд знято, але посилання не видалено: не знайдено статус замовлення «Видалений» (to_delete). Видаліть посилання вручну після налаштування статусу.";
+$lang['okaycms__choiseqr__cancel_confirm_note'] = "Посилання буде видалено, замовлення отримає статус «Видалений». Відновити буде неможливо.";

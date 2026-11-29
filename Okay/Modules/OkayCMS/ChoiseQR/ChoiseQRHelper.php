@@ -242,8 +242,9 @@ class ChoiseQRHelper
 
         $status = (string)($response->status ?? '');
         if (in_array($status, self::LIQPAY_UNHOLD_STATUSES, true)) {
-            $this->markUnheld($payment, $status, $manager->id ?? null);
-            return null;
+            $deleteError = $this->markUnheld($payment, $status, $manager);
+            // Холд знято, але посилання не вдалося видалити (напр. немає статусу "Видалений")
+            return $deleteError === null ? null : 'unheld_not_deleted';
         }
 
         $error = $response->err_description ?? ($response->err_code ?? ($status !== '' ? $status : 'unknown error'));
@@ -252,21 +253,33 @@ class ChoiseQRHelper
     }
 
     /**
-     * Холд знято (за запитом з адмінки або callback від LiqPay)
+     * Холд знято (за запитом з адмінки або callback від LiqPay).
+     * Після зняття холду посилання автоматично видаляється.
+     * Повертає null або код помилки видалення.
+     *
+     * @param object|null $manager менеджер; null - дія з боку LiqPay
      */
-    public function markUnheld($payment, $status, $managerId = null)
+    public function markUnheld($payment, $status, $manager = null)
     {
         /** @var ChoiseQRPaymentsEntity $paymentsEntity */
         $paymentsEntity = $this->entityFactory->get(ChoiseQRPaymentsEntity::class);
 
         if (!$this->isHeld($payment)) {
-            return;
+            return null;
         }
         $paymentsEntity->update((int)$payment->id, [
             'liqpay_status' => mb_substr((string)$status, 0, 32),
             'liqpay_error'  => null,
         ]);
-        $this->addHistory($payment->order_id, $managerId, 'ChoiseQR №' . $payment->choiseqr_number . ': холд знято, кошти розблоковано на картці клієнта');
+        $this->addHistory($payment->order_id, $manager->id ?? null, 'ChoiseQR №' . $payment->choiseqr_number . ': холд знято, кошти розблоковано на картці клієнта');
+
+        if ($payment->status === ChoiseQRPaymentsEntity::STATUS_DELETED) {
+            return null;
+        }
+        if (empty($manager)) {
+            $manager = (object)['id' => null, 'login' => 'LiqPay'];
+        }
+        return $this->delete($payment->id, $manager);
     }
 
     private function addHistory($orderId, $managerId, $text)

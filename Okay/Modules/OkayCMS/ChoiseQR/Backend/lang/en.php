@@ -64,4 +64,6 @@ $lang['okaycms__choiseqr__error_already_paid'] = "The order is already paid";
 $lang['okaycms__choiseqr__error_not_held'] = "Funds for this order are not held";
 $lang['okaycms__choiseqr__cancel_hold'] = "Release hold";
 $lang['okaycms__choiseqr__cancel_confirm'] = "Release the held funds on the customer card without charging, amount";
-$lang['okaycms__choiseqr__hold_cancelled'] = "Hold released, funds unblocked on the customer card";
+$lang['okaycms__choiseqr__hold_cancelled'] = "Hold released, funds unblocked on the customer card. The link was deleted and the order moved to the Deleted status.";
+$lang['okaycms__choiseqr__error_unheld_not_deleted'] = "Hold released, but the link was not deleted: order status \"Deleted\" (to_delete) not found. Delete the link manually after configuring the status.";
+$lang['okaycms__choiseqr__cancel_confirm_note'] = "The link will be deleted and the order will get the Deleted status. This cannot be undone.";

@@ -64,4 +64,6 @@ $lang['okaycms__choiseqr__error_already_paid'] = "Заказ уже оплаче
 $lang['okaycms__choiseqr__error_not_held'] = "Средства по этому заказу не заблокированы";
 $lang['okaycms__choiseqr__cancel_hold'] = "Снять холд";
 $lang['okaycms__choiseqr__cancel_confirm'] = "Снять блокировку средств на карте клиента без списания на сумму";
-$lang['okaycms__choiseqr__hold_cancelled'] = "Холд снят, средства разблокированы на карте клиента";
+$lang['okaycms__choiseqr__hold_cancelled'] = "Холд снят, средства разблокированы на карте клиента. Ссылка удалена, заказ переведён в статус «Удалён».";
+$lang['okaycms__choiseqr__error_unheld_not_deleted'] = "Холд снят, но ссылка не удалена: не найден статус заказа «Удалён» (to_delete). Удалите ссылку вручную после настройки статуса.";
+$lang['okaycms__choiseqr__cancel_confirm_note'] = "Ссылка будет удалена, заказ получит статус «Удалён». Восстановить будет невозможно.";
