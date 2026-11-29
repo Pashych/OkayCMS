@@ -34,6 +34,7 @@
                         {elseif $message_error == 'empty_payment_method'}{$btr->okaycms__choiseqr__error_payment_method|escape}
                         {elseif $message_error == 'number_exists'}{$btr->okaycms__choiseqr__error_number_exists|escape}
                         {elseif $message_error == 'link_failed'}{$btr->okaycms__choiseqr__error_link_failed|escape}
+                        {elseif $message_error == 'held_cannot_delete'}{$btr->okaycms__choiseqr__error_held_cannot_delete|escape}
                         {elseif $message_error == 'paid_cannot_delete'}{$btr->okaycms__choiseqr__error_paid_cannot_delete|escape}
                         {elseif $message_error == 'no_deleted_status'}{$btr->okaycms__choiseqr__error_no_deleted_status|escape}
                         {elseif $message_error == 'already_deleted'}{$btr->okaycms__choiseqr__error_already_deleted|escape}
@@ -161,9 +162,12 @@
                             <td>
                                 {if $payment->order && $payment->order->paid}
                                     <span class="tag tag-success">{$btr->okaycms__choiseqr__paid|escape}</span>
+                                {elseif $payment->liqpay_status == 'hold_wait'}
+                                    <a href="{url controller=OrderAdmin id=$payment->order_id}" class="tag tag-info" title="{$btr->okaycms__choiseqr__held_hint|escape}">{$btr->okaycms__choiseqr__held|escape}</a>
                                 {else}
-                                    <span class="tag tag-warning">{$btr->okaycms__choiseqr__not_paid|escape}</span>
+                                    <span class="tag tag-warning">{$btr->okaycms__choiseqr__not_paid|escape}{if $payment->liqpay_status && $payment->liqpay_status != 'success'} ({$payment->liqpay_status|escape}){/if}</span>
                                 {/if}
+                                <div class="text_grey">{if $payment->payment_mode == 'pay'}{$btr->okaycms__choiseqr__mode_pay|escape}{else}{$btr->okaycms__choiseqr__mode_hold|escape}{/if}</div>
                             </td>
                             <td>{$payment->created|date} {$payment->created|time}</td>
                             <td>
@@ -176,7 +180,9 @@
                                 {/if}
                             </td>
                             <td>
-                                {if $payment->order && $payment->order->paid}
+                                {if $payment->liqpay_status == 'hold_wait' && !($payment->order && $payment->order->paid)}
+                                    <span class="text_grey" title="{$btr->okaycms__choiseqr__error_held_cannot_delete|escape}">{$btr->okaycms__choiseqr__held|escape}</span>
+                                {elseif $payment->order && $payment->order->paid}
                                     <span class="text_grey" title="{$btr->okaycms__choiseqr__error_paid_cannot_delete|escape}">{$btr->okaycms__choiseqr__delete_forbidden|escape}</span>
                                 {else}
                                     <form method="post" class="fn_choiseqr_delete_form"

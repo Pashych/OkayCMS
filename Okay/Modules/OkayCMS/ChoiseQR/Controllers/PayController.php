@@ -7,6 +7,7 @@ namespace Okay\Modules\OkayCMS\ChoiseQR\Controllers;
 use Okay\Controllers\AbstractController;
 use Okay\Core\EntityFactory;
 use Okay\Core\Response;
+use Okay\Core\Router;
 use Okay\Entities\OrdersEntity;
 use Okay\Modules\OkayCMS\ChoiseQR\ChoiseQRHelper;
 use Okay\Modules\OkayCMS\ChoiseQR\Entities\ChoiseQRPaymentsEntity;
@@ -44,6 +45,9 @@ class PayController extends AbstractController
         $state = 'pay';
         if ($order->paid) {
             $state = 'paid';
+        } elseif ($choiseQRHelper->isHeld($payment)) {
+            // Кошти вже заблоковано - повторна оплата не потрібна
+            $state = 'held';
         } elseif ($payment->status === ChoiseQRPaymentsEntity::STATUS_DELETED) {
             $state = 'deleted';
         } elseif ($this->request->get('return')) {
@@ -52,7 +56,17 @@ class PayController extends AbstractController
         } else {
             try {
                 $resultUrl = $choiseQRHelper->getPayUrl($payment) . '?return=1';
-                $url = $linkGenerator->generate($order, $order->note, $resultUrl, self::LIQPAY_LINK_LIFETIME);
+                $action = $payment->payment_mode === ChoiseQRPaymentsEntity::MODE_PAY
+                    ? LiqPayLinkGenerator::ACTION_PAY
+                    : LiqPayLinkGenerator::ACTION_HOLD;
+                $url = $linkGenerator->generate(
+                    $order,
+                    $order->note,
+                    $resultUrl,
+                    self::LIQPAY_LINK_LIFETIME,
+                    $action,
+                    Router::generateUrl('OkayCMS_ChoiseQR_callback', [], true)
+                );
                 Response::redirectTo($url);
                 exit;
             } catch (\Exception $e) {

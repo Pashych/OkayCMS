@@ -6,3 +6,4 @@ $lang['okaycms__choiseqr__pay_deleted'] = "Це посилання на опла
 $lang['okaycms__choiseqr__pay_processing'] = "Очікуємо підтвердження оплати від LiqPay. Оновіть сторінку за хвилину.";
 $lang['okaycms__choiseqr__pay_refresh'] = "Оновити статус";
 $lang['okaycms__choiseqr__pay_error'] = "Оплата тимчасово недоступна. Спробуйте пізніше або зверніться до продавця.";
+$lang['okaycms__choiseqr__pay_held'] = "Кошти заблоковано на вашій картці. Їх буде списано після підтвердження продавцем.";

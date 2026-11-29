@@ -8,6 +8,8 @@
         <p>
             {if $choiseqr_state == 'paid'}
                 {$lang->okaycms__choiseqr__pay_paid}
+            {elseif $choiseqr_state == 'held'}
+                {$lang->okaycms__choiseqr__pay_held}
             {elseif $choiseqr_state == 'deleted'}
                 {$lang->okaycms__choiseqr__pay_deleted}
             {elseif $choiseqr_state == 'processing'}

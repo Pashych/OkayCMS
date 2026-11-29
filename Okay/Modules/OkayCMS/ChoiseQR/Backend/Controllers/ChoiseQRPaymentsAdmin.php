@@ -7,6 +7,7 @@ namespace Okay\Modules\OkayCMS\ChoiseQR\Backend\Controllers;
 use Okay\Admin\Controllers\IndexAdmin;
 use Okay\Core\BackendTranslations;
 use Okay\Core\EntityFactory;
+use Okay\Core\Response;
 use Okay\Entities\CurrenciesEntity;
 use Okay\Entities\OrdersEntity;
 use Okay\Modules\OkayCMS\ChoiseQR\ChoiseQRHelper;
@@ -34,6 +35,29 @@ class ChoiseQRPaymentsAdmin extends IndexAdmin
         $paymentMethods = $linkGenerator->getLiqPayPaymentMethods();
 
         if ($this->request->method('post')) {
+            if ($this->request->post('action') === 'complete_hold') {
+                // Підтвердження списання заблокованих коштів зі сторінки замовлення
+                $payment = $paymentsEntity->get($this->request->post('id', 'integer'));
+                if (!$this->request->post('confirm', 'boolean')) {
+                    $error = 'not_confirmed';
+                } else {
+                    $error = $choiseQRHelper->completeHold($payment, $this->manager);
+                }
+
+                if ($error === null) {
+                    $choiseQRHelper->setFlash('success', $backendTranslations->getTranslation('okaycms__choiseqr__hold_completed'));
+                } else {
+                    $known = $backendTranslations->getTranslation('okaycms__choiseqr__error_' . $error);
+                    $text = ($known && $known !== 'okaycms__choiseqr__error_' . $error)
+                        ? $known
+                        : $backendTranslations->getTranslation('okaycms__choiseqr__error_liqpay') . ' ' . $error;
+                    $choiseQRHelper->setFlash('error', $text);
+                }
+
+                $orderId = !empty($payment) ? (int)$payment->order_id : 0;
+                Response::redirectTo($this->request->getRootUrl() . '/backend/index.php?controller=OrderAdmin&id=' . $orderId);
+            }
+
             if ($this->request->post('action') === 'delete') {
                 $error = null;
                 if (!$this->request->post('confirm', 'boolean')) {

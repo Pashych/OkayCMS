@@ -44,6 +44,7 @@
                         <th>{$btr->okaycms__choiseqr__created|escape}</th>
                         <th>{$btr->okaycms__choiseqr__deleted_date|escape}</th>
                         <th>{$btr->okaycms__choiseqr__deleted_by|escape}</th>
+                        <th>{$btr->okaycms__choiseqr__status|escape}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -61,6 +62,13 @@
                             <td>{$payment->created|date} {$payment->created|time}</td>
                             <td>{if $payment->deleted_date}{$payment->deleted_date|date} {$payment->deleted_date|time}{/if}</td>
                             <td>{$payment->deleted_by|escape}</td>
+                            <td>
+                                {if $payment->order && $payment->order->paid}
+                                    <span class="tag tag-success">{$btr->okaycms__choiseqr__paid|escape}</span>
+                                {elseif $payment->liqpay_status == 'hold_wait'}
+                                    <a href="{url controller=OrderAdmin id=$payment->order_id}" class="tag tag-info">{$btr->okaycms__choiseqr__held|escape}</a>
+                                {/if}
+                            </td>
                         </tr>
                     {/foreach}
                 </tbody>

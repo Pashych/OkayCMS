@@ -6,6 +6,8 @@ namespace Okay\Modules\OkayCMS\ChoiseQR;
 
 use Okay\Core\EntityFactory;
 use Okay\Core\Money;
+use Okay\Core\Notify;
+use Okay\Core\Settings;
 use Okay\Core\OkayContainer\Reference\ServiceReference as SR;
 
 return [
@@ -20,6 +22,9 @@ return [
         'class' => ChoiseQRHelper::class,
         'arguments' => [
             new SR(EntityFactory::class),
+            new SR(Settings::class),
+            new SR(LiqPayLinkGenerator::class),
+            new SR(Notify::class),
         ],
     ],
 ];

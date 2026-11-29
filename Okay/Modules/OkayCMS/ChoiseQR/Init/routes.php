@@ -13,4 +13,11 @@ return [
             'method' => 'pay',
         ],
     ],
+    'OkayCMS_ChoiseQR_callback' => [
+        'slug' => '/choiseqr/callback',
+        'params' => [
+            'controller' => __NAMESPACE__ . '\Controllers\CallbackController',
+            'method' => 'callback',
+        ],
+    ],
 ];
