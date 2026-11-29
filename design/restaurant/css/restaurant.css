@@ -411,6 +411,32 @@ a.rs_cart:hover {
     font-size: 26px;
 }
 
+/* ---------- Pagination ---------- */
+.rs_theme .pagination {
+    margin: 24px auto 8px;
+}
+.rs_theme .pagination__item {
+    margin: 0 3px 6px;
+}
+.rs_theme .pagination__link {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--rs-border);
+    border-radius: 20px;
+    background: #fff;
+    color: var(--rs-text);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 38px;
+}
+.rs_theme a.pagination__link:hover,
+.rs_theme .active .pagination__link {
+    border-color: var(--rs-accent);
+    background: var(--rs-accent);
+    color: #fff;
+}
+
 /* ---------- Dish card ---------- */
 .rs_dish {
     height: 100%;
