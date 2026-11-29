@@ -497,6 +497,19 @@ a.rs_cart:hover {
 .rs_dish__inner:hover .rs_dish__image img {
     transform: scale(1.04);
 }
+/* Поки фото не завантажилось (lazyload) — маленький індикатор по центру */
+.rs_dish__image picture {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.rs_dish__image img.lazy:not(.loaded):not(.error) {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    opacity: .6;
+    transform: none;
+}
 .rs_dish__no_image {
     width: 100%;
     height: 100%;
