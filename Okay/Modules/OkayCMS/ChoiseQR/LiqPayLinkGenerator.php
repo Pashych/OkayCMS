@@ -21,8 +21,8 @@ class LiqPayLinkGenerator
     const CHECKOUT_URL = 'https://www.liqpay.ua/api/3/checkout';
     const API_URL = 'https://www.liqpay.ua/api/request';
 
-    /** Поточна версія API LiqPay (за документацією - 7) */
-    const API_VERSION = 7;
+    /** Версія API LiqPay */
+    const API_VERSION = '3';
 
     const ACTION_PAY = 'pay';
     const ACTION_HOLD = 'hold';
