@@ -159,10 +159,7 @@
                     </div>
                     <div class="footer__content footer__hidden">
                         <div class="footer__contact_item">
-                            <div class="d-flex align-items-start open_hours">
-                                {include file="svg.tpl" svgId="time_icon"}
-                                <div>{$settings->site_working_hours}</div>
-                            </div>
+                            <div class="open_hours">{$settings->site_working_hours}</div>
                         </div>
                     </div>
                 </div>
