@@ -16,4 +16,10 @@ return [
             new SR(Money::class),
         ],
     ],
+    ChoiseQRHelper::class => [
+        'class' => ChoiseQRHelper::class,
+        'arguments' => [
+            new SR(EntityFactory::class),
+        ],
+    ],
 ];

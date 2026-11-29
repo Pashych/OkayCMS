@@ -1,9 +1,9 @@
-{$meta_title = $btr->okaycms__choiseqr__title scope=global}
+{$meta_title = $btr->okaycms__choiseqr__menu_active scope=global}
 
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="wrap_heading">
-            <div class="box_heading heading_page">{$btr->okaycms__choiseqr__title|escape}</div>
+            <div class="box_heading heading_page">{$btr->okaycms__choiseqr__title|escape}: {$btr->okaycms__choiseqr__menu_active|escape}</div>
         </div>
     </div>
 </div>
@@ -34,6 +34,11 @@
                         {elseif $message_error == 'empty_payment_method'}{$btr->okaycms__choiseqr__error_payment_method|escape}
                         {elseif $message_error == 'number_exists'}{$btr->okaycms__choiseqr__error_number_exists|escape}
                         {elseif $message_error == 'link_failed'}{$btr->okaycms__choiseqr__error_link_failed|escape}
+                        {elseif $message_error == 'paid_cannot_delete'}{$btr->okaycms__choiseqr__error_paid_cannot_delete|escape}
+                        {elseif $message_error == 'no_deleted_status'}{$btr->okaycms__choiseqr__error_no_deleted_status|escape}
+                        {elseif $message_error == 'already_deleted'}{$btr->okaycms__choiseqr__error_already_deleted|escape}
+                        {elseif $message_error == 'not_confirmed'}{$btr->okaycms__choiseqr__error_not_confirmed|escape}
+                        {elseif $message_error == 'not_found'}{$btr->okaycms__choiseqr__error_not_found|escape}
                         {/if}
                     </div>
                 </div>
@@ -120,7 +125,7 @@
                 <div class="input-group">
                     <input name="keyword" class="form-control" placeholder="{$btr->okaycms__choiseqr__number|escape}" type="text" value="{$keyword|escape}">
                     <span class="input-group-btn">
-                        <button type="submit" class="btn btn_blue">{include file='svg_icon.tpl' svgId='search'}</button>
+                        <button type="submit" class="btn btn_blue">{$btr->okaycms__choiseqr__find|escape}</button>
                     </span>
                 </div>
             </form>
@@ -171,12 +176,18 @@
                                 {/if}
                             </td>
                             <td>
-                                <form method="post" onsubmit="return confirm('{$btr->okaycms__choiseqr__delete_confirm|escape:'javascript'}');">
-                                    <input type="hidden" name="session_id" value="{$smarty.session.id}">
-                                    <input type="hidden" name="action" value="delete">
-                                    <input type="hidden" name="id" value="{$payment->id}">
-                                    <button type="submit" class="btn_close" title="{$btr->general_delete|escape}">{include file='svg_icon.tpl' svgId='trash'}</button>
-                                </form>
+                                {if $payment->order && $payment->order->paid}
+                                    <span class="text_grey" title="{$btr->okaycms__choiseqr__error_paid_cannot_delete|escape}">{$btr->okaycms__choiseqr__delete_forbidden|escape}</span>
+                                {else}
+                                    <form method="post" class="fn_choiseqr_delete_form"
+                                          data-confirm="{$btr->okaycms__choiseqr__delete_confirm|escape} ChoiseQR №{$payment->choiseqr_number|escape}, {$payment->amount|escape} {$main_currency->sign|escape}. {$btr->okaycms__choiseqr__delete_confirm_note|escape}">
+                                        <input type="hidden" name="session_id" value="{$smarty.session.id}">
+                                        <input type="hidden" name="action" value="delete">
+                                        <input type="hidden" name="confirm" value="0">
+                                        <input type="hidden" name="id" value="{$payment->id}">
+                                        <button type="submit" class="btn_close" title="{$btr->general_delete|escape}">{include file='svg_icon.tpl' svgId='trash'}</button>
+                                    </form>
+                                {/if}
                             </td>
                         </tr>
                     {/foreach}
@@ -190,6 +201,13 @@
 </div>
 
 <script>
+    // Підтвердження перед видаленням: без нього сервер відхилить запит
+    $(document).on('submit', '.fn_choiseqr_delete_form', function () {
+        if (!confirm($(this).data('confirm'))) {
+            return false;
+        }
+        $(this).find('input[name="confirm"]').val(1);
+    });
     $(document).on('click', '.fn_choiseqr_copy', function () {
         var value = $($(this).data('target')).val(), btn = $(this), text = btn.text();
         var done = function () { btn.text('{$btr->okaycms__choiseqr__copied|escape:'javascript'}'); setTimeout(function () { btn.text(text); }, 1500); };

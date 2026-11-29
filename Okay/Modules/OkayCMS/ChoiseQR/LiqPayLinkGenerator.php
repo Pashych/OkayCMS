@@ -44,10 +44,12 @@ class LiqPayLinkGenerator
     /**
      * @param object $order замовлення OkayCMS
      * @param string $description опис платежу
+     * @param string|null $resultUrl куди LiqPay поверне клієнта після оплати
+     * @param int|null $lifetime скільки секунд діє посилання (null - без обмеження)
      * @return string
      * @throws \Exception
      */
-    public function generate($order, $description)
+    public function generate($order, $description, $resultUrl = null, $lifetime = null)
     {
         /** @var PaymentsEntity $paymentsEntity */
         $paymentsEntity = $this->entityFactory->get(PaymentsEntity::class);
@@ -79,9 +81,14 @@ class LiqPayLinkGenerator
             'description' => $description,
             // Формат "{id замовлення}-{випадкове число}" очікує CallbackController модуля LiqPay
             'order_id'    => $order->id . '-' . random_int(100000, 999999),
-            'result_url'  => Router::generateUrl('order', ['url' => $order->url], true),
+            'result_url'  => $resultUrl ?: Router::generateUrl('order', ['url' => $order->url], true),
             'server_url'  => Router::generateUrl('OkayCMS_LiqPay_callback', [], true),
         ];
+
+        if (!empty($lifetime)) {
+            // Формат LiqPay: UTC, "YYYY-MM-DD HH:MM:SS"
+            $data['expired_date'] = gmdate('Y-m-d H:i:s', time() + (int)$lifetime);
+        }
 
         $paymentType = $settings['pay_types'] ?? null;
         if (!empty($paymentType) && $paymentType !== 'default') {
